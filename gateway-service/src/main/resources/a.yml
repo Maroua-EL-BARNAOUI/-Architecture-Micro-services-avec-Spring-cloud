@@ -4,12 +4,12 @@ spring:
       server:
         webflux:
           routes:
-            # Chaque prédicat associe un chemin au service qui le traite.
+            # Exemple de routes déclarées manuellement en YAML avec Eureka.
             - id: r1
-              uri: http://localhost:8081
+              uri: lb://CUSTOMER-SERVICE
               predicates:
                 - Path= /customers/**
             - id: r2
-              uri: http://localhost:8082
+              uri: lb://INVENTORY-SERVICE
               predicates:
                 - Path= /products/**
